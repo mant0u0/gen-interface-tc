@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# Build output
+dist/
+
+# Node / npm
+node_modules/
+.npm-cache/
+
+# OS / Editor
+.DS_Store
+.claude/

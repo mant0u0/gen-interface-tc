@@ -1,0 +1,21 @@
+[project]
+name = "gen-interface-tc"
+version = "0.8.1"
+description = "Typeface harmonizing Latin and Traditional Chinese for digital interfaces."
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "ofl-font-baker>=0.4.11",
+    "fonttools>=4.67.0",
+    "brotli>=1.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1.1",
+    "uharfbuzz>=0.57.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
