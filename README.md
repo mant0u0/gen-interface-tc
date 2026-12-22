@@ -1,3 +1,5 @@
+![Gen Interface TC](./assets/og-image.png)
+
 # Gen Interface TC
 
 Gen Interface TC 是為數位介面設計的正體中文字型，目標是讓拉丁字母與正體中文自然地搭配。它結合了 [Inter](https://github.com/rsms/inter) 與 Noto Sans TC（即 [思源黑體 TC / Source Han Sans TC](https://github.com/adobe-fonts/source-han-sans)），在中英混排時保持一致的易讀性，並保留台灣慣用的置中標點。
