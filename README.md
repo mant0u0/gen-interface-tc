@@ -88,6 +88,8 @@ h2 {
 
 預設標點會先收窄至 `palt` 的 34%；開啟 `ss09` 後，`，、。「」` 等標點改為半形寬度（同時內建 `halt`／`vhal` 以支援瀏覽器的 `text-spacing-trim`），適合資訊密度較高的 UI。
 
+![預設標點與 ss09 標點半形對比](./assets/compare-ss09.png)
+
 ```css
 .compact {
   font-feature-settings: "ss09";
@@ -95,6 +97,8 @@ h2 {
 ```
 
 ### 思源黑體日文版與正體中文版的差異
+
+![思源黑體正體中文版與日文版差異](./assets/compare-jp-tc.png)
 
 本專案以 `Noto Sans TC` 取代原專案的 `Noto Sans JP`，而非直接使用日文版字型，主要差異如下：
 
@@ -111,6 +115,10 @@ h2 {
 
 #### 1. 尺寸與基線
 
+![尺寸比例與基線對齊](./assets/compare-baseline.png)
+
+![字高與垂直對齊](./assets/compare-alignment.png)
+
 | 項目 | 設定值 | 說明 |
 | --- | --- | --- |
 | 輸出解析度 | `2048 UPM` | 對齊 Inter 原生規格，避免拉丁字形輪廓失真 |
@@ -119,6 +127,8 @@ h2 {
 | 垂直行高 | 以 Inter 為主 | 確保介面行高與 Inter 一致 |
 
 #### 2. 字重對應
+
+![字重視覺平衡](./assets/compare-weight.png)
 
 由於 Noto Sans TC 在相同數值下視覺較細，各字重皆以視覺對齊 Inter 筆畫粗細微調；最細與最粗兩端則從 Inter 變量字體微調輸出：
 
@@ -134,6 +144,8 @@ h2 {
 | `800` | ExtraBold | `900` | 變量字體（字重 `775`，光學尺寸 `14` / Display `32`） |
 
 #### 3. 字距（以 1000 UPM 計）
+
+![介面內文與字距](./assets/compare-paragraph.png)
 
 | 字族 | 一般字元 | 標點與假名 | 直排中文 |
 | --- | --- | --- | --- |
@@ -151,6 +163,9 @@ h2 {
 ## 專案結構
 
 ```text
+assets/                # README 預覽與對比圖
+demo/
+  index.html           # 靜態字體對比測試頁（使用 jsDelivr CDN）
 fonts/
   GenInterfaceTC.zip   # 桌面字型壓縮包（含 16 個 TTF 與 OFL.txt）
 src/

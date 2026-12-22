@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gen Interface TC — 字體預覽</title>
+
+  <!-- 透過 jsDelivr CDN 載入 Gen Interface TC（全字重 + Display） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-tc@latest/cdn/all.css" />
+
+  <!-- 對照組：從 Google Fonts 載入原始 Inter 與 Noto Sans TC（思源黑體） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@100..800&family=Noto+Sans+TC:wght@100..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Gen Interface TC", sans-serif;
+      line-height: 1.75;
+      transition: background 0.2s;
+    }
+
+    body.use-raw {
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+    }
+
+    body.use-ss09 {
+      font-feature-settings: "ss09";
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f3f4f6;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    button.active {
+      background: #eff6ff;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .status {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+
+    .display-title {
+      font-family: "Gen Interface TC Display", sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    body.use-raw .display-title {
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #374151;
+      margin: 0 0 24px;
+    }
+
+    .sample-text {
+      font-size: 16px;
+      outline: none;
+      padding: 16px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: #fcfcfd;
+    }
+
+    .sample-text:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .weights {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .weight-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .weight-label {
+      width: 110px;
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <button id="toggleFontBtn" class="primary">切換為原始 Inter + 思源黑體</button>
+      <button id="toggleSs09Btn">標點半形（ss09）：關</button>
+      <span id="statusText" class="status">目前字體：Gen Interface TC（微調版）</span>
+    </div>
+
+    <div class="card">
+      <h1 class="display-title">Gen Interface TC 介面字體測試 2026</h1>
+      <p class="lead">
+        結合 Inter 與 Noto Sans TC，讓正體中文、英文字母與數字 0123456789 在數位介面中自然混排。
+      </p>
+
+      <p class="hint">以下文字可直接點擊編輯測試（包含置中標點：，、。「」『』【】（）！？：；）：</p>
+      <div class="sample-text" contenteditable="true">
+        「Gen Interface TC」是為數位介面設計的正體中文字型。在 UI 畫面中，經常會同時出現按鈕、表單、通知訊息（例如：已於 14:30 完成 128 筆資料同步）、以及 API v2.4.0 等英文與數字。透過比例字寬與基線微調，中英混排閱讀起來更平衡、自然！
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="hint">字重展示（100 – 800）</p>
+      <div class="weights">
+        <div class="weight-row"><span class="weight-label">100 Thin</span><span style="font-weight:100">正體中文與 English 12345，標點「測試」。</span></div>
+        <div class="weight-row"><span class="weight-label">200 ExtraLight</span><span style="font-weight:200">正體中文與 English 12345，標點「測試」。</span></div>
+        <div class="weight-row"><span class="weight-label">300 Light</span><span style="font-weight:300">正體中文與 English 12345，標點「測試」。</span></div>
+        <div class="weight-row"><span class="weight-label">400 Regular</span><span style="font-weight:400">正體中文與 English 12345，標點「測試」。</span></div>
+        <div class="weight-row"><span class="weight-label">500 Medium</span><span style="font-weight:500">正體中文與 English 12345，標點「測試」。</span></div>
+        <div class="weight-row"><span class="weight-label">600 SemiBold</span><span style="font-weight:600">正體中文與 English 12345，標點「測試」。</span></div>
+        <div class="weight-row"><span class="weight-label">700 Bold</span><span style="font-weight:700">正體中文與 English 12345，標點「測試」。</span></div>
+        <div class="weight-row"><span class="weight-label">800 ExtraBold</span><span style="font-weight:800">正體中文與 English 12345，標點「測試」。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggleFontBtn = document.getElementById("toggleFontBtn");
+    const toggleSs09Btn = document.getElementById("toggleSs09Btn");
+    const statusText = document.getElementById("statusText");
+
+    let useGenInterface = true;
+    let useSs09 = false;
+
+    toggleFontBtn.addEventListener("click", () => {
+      useGenInterface = !useGenInterface;
+      document.body.classList.toggle("use-raw", !useGenInterface);
+      toggleFontBtn.textContent = useGenInterface
+        ? "切換為原始 Inter + 思源黑體"
+        : "切換為 Gen Interface TC";
+      statusText.textContent = useGenInterface
+        ? "目前字體：Gen Interface TC（微調版）"
+        : "目前字體：原始 Inter + Noto Sans TC";
+    });
+
+    toggleSs09Btn.addEventListener("click", () => {
+      useSs09 = !useSs09;
+      document.body.classList.toggle("use-ss09", useSs09);
+      toggleSs09Btn.classList.toggle("active", useSs09);
+      toggleSs09Btn.textContent = `標點半形（ss09）：${useSs09 ? "開" : "關"}`;
+    });
+  </script>
+</body>
+</html>
