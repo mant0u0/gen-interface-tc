@@ -6,9 +6,10 @@ Gen Interface TC 是為數位介面設計的正體中文字型，目標是讓拉
 
 ## 下載與安裝
 
-### 桌面字型（TTF）
+### 安裝字型（TTF）
 
-- **[點此直接下載 GenInterfaceTC.zip](./fonts/GenInterfaceTC.zip?raw=true)**（約 75.6 MB，內含 `Gen Interface TC` 與 `Gen Interface TC Display` 共 16 個字重 `.ttf` 檔及 `OFL.txt` 授權）
+- **[點我下載](./fonts/GenInterfaceTC.zip?raw=true)** - 大約 75.6 MB  
+- GenInterfaceTC.zip（內含 `Gen Interface TC` 與 `Gen Interface TC Display` 共 16 個字重 `.ttf` 檔及 `OFL.txt` 授權）
 
 安裝方式：
 
@@ -77,12 +78,21 @@ h2 {
 
 ### 字族與字重
 
-- **2 個字族**：
-  - **Gen Interface TC**：內文與 UI（對應 `Inter`，`opsz=14`）
-  - **Gen Interface TC Display**：標題與展示用（對應 `Inter Display`，`opsz=32`）
-- **8 種字重**：
-  - `100` Thin / `200` ExtraLight / `300` Light / `400` Regular
-  - `500` Medium / `600` SemiBold / `700` Bold / `800` ExtraBold
+本字型提供 **2 個字族** × **8 種字重**（`100` Thin / `200` ExtraLight / `300` Light / `400` Regular / `500` Medium / `600` SemiBold / `700` Bold / `800` ExtraBold）：
+
+![一般版與 Display 版差異](./assets/compare-display.png)
+
+| 比較項目 | Gen Interface TC | Gen Interface TC Display |
+| --- | --- | --- |
+| **適用場景** | 內文、按鈕、表單、表格等一般 UI（約 `12–18px`） | 主標題、標語、大數字看板等大字展示（約 `24px` 以上） |
+| **拉丁字型** | `Inter`（光學尺寸 `14`，字腔較開闊、易讀性高） | `Inter Display`（光學尺寸 `32`，筆畫更俐落緊湊） |
+| **中文字距** | 加寬字距（一般 `+30`、標點 `+45`），小字不擁擠 | 原始緊湊字距（`+0`），放大當標題不會鬆散 |
+| **對應 CSS** | `100.css` – `800.css` | `display-100.css` – `display-800.css` |
+
+**使用時機建議**：
+
+- **`Gen Interface TC`**：文章內文、側邊欄選單、按鈕、輸入框、表格數據、提示訊息等 **20px 以下** 的介面文字；若整站只想載入一套字族，直接用一般版即可涵蓋大多數情境。
+- **`Gen Interface TC Display`**：首頁主標（Hero Title）、文章大標題（`h1`、`h2`）、卡片焦點數字或海報標語等 **24px 以上** 的大字；不建議用於小字內文，因為字距較緊在小尺寸下會偏擠。
 
 ### 標點半形（`ss09`）
 
