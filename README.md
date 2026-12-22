@@ -2,9 +2,9 @@
 
 # Gen Interface TC
 
-Gen Interface TC 是為數位介面設計的正體中文字型，目標是讓拉丁字母與正體中文自然地搭配。它結合了 [Inter](https://github.com/rsms/inter) 與 Noto Sans TC（即 [思源黑體 TC / Source Han Sans TC](https://github.com/adobe-fonts/source-han-sans)），在中英混排時保持一致的易讀性，並保留台灣慣用的置中標點。
+Gen Interface TC 主要是為了解決 [Inter](https://github.com/rsms/inter) 英文字體與 Noto Sans TC（[思源黑體 TC](https://github.com/adobe-fonts/source-han-sans)）直接混排時，大小比例、基線與粗細視覺不夠一致的問題。本專案參考 **Yamato Iizuka** 的數值與調整方法，微調字重、字距與垂直對齊，讓中英混排更適合閱讀；與原版 [Gen Interface JP](https://github.com/yamatoiizuka/gen-interface-jp) 不同的是，Gen Interface TC 保留了台灣慣用的置中標點與正體中文字形寫法。
 
-> 本專案為改作自 **Yamato Iizuka** 的 **[Gen Interface JP](https://github.com/yamatoiizuka/gen-interface-jp)** 之**非官方正體中文衍生版本**，與原作者無官方從屬關係。
+> 本專案為改作自 **Yamato Iizuka** 的 **[Gen Interface JP](https://github.com/yamatoiizuka/gen-interface-jp)** 之**非官方衍生版本**，與原作者無官方從屬關係。
 
 ## 下載與安裝
 
